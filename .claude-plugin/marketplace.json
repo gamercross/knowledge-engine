@@ -1,0 +1,14 @@
+{
+  "name": "knowledge-engine",
+  "owner": {
+    "name": "gamercross"
+  },
+  "description": "기록 → 확인된 정리 정보 → 지식 → 큰 지식 — knowledge-engine 스킬 여덟, 정하는 곳은 하나",
+  "plugins": [
+    {
+      "name": "knowledge-engine",
+      "source": "./",
+      "description": "섞인 말을 요구사항으로 가르고(wants), 작업 · 생각 · 일정의 기록을 확인된 정보로 정리하고(digest), 기대와 실제를 견주고(check-in), 내 말로 쓴 지식 카드로(card), 주제 한 장 · 해마다 한 권으로(map) 남긴다. 박자(routine) · 무엇을 먼저(first-things) · 정하는 곳은 확정 장 한 곳(confirm)."
+    }
+  ]
+}
