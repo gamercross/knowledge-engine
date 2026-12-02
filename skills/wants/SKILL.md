@@ -98,7 +98,7 @@ first-things 2절 카드 앞에 공간 칸 하나를 더한 꼴이다. first-thi
 
 말 → **가르기 (wants)** → 확정 (confirm) → 차례 · 시간 (first-things) → 해 보기 → 기록 맞춰 보기 (digest) → 돌아보기 (check-in · card) → 큰 지식 (map). 박자는 routine이 준다.
 
-정리는 두 번이다. 가르기는 남이 도와도 되고, 돌아보기는 본인만 한다 ([references/sort.md](references/sort.md) 2절).
+정리는 두 번이다. 가르기는 남이 도와도 되고, 돌아보기는 섞는다 — 스킬이 초안을 쓰고 본인이 판정한다 ([references/sort.md](references/sort.md) 2절).
 
 ## 지키는 것
 

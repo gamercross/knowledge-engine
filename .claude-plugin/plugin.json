@@ -1,6 +1,6 @@
 {
   "name": "knowledge-engine",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "내 생각 · 작업 · 일정이 모여, 목적(줄기)마다 일정과 기대정렬 일곱 칸이 채워지고, \"예\"면 지식, 그 일정이 끝나고 거울 셋이 차면 \"지혜로 넘어갈까?\"에 다시 \"예\"면 지혜가 되는 엔진. 생각 · 작업 · 일정은 세컨드 브레인(내 자료)의 것, 엔진은 방법만. 스킬 여덟: wants는 섞인 말을 요구사항으로 가르고, digest는 기록을 맞춰 본 것만 정리 한 장에, check-in은 기대와 실제를 견주고, card는 내 말로 쓴 지식 카드와 되살려 보기를, map은 주제 한 장 · 해마다 한 권을, routine은 하루 · 주 · 달 · 분기 · 해의 박자를, first-things는 무엇을 먼저 할지를, confirm은 모든 안을 확정 장 한 장으로 모으는 최종 확인을 맡는다. 정하는 것은 confirm 확정 장 한 곳, 쓰는 것은 그 뒤에만.",
   "author": { "name": "gamercross" },
   "repository": "https://github.com/gamercross/knowledge-engine",

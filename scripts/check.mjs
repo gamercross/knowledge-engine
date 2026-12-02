@@ -62,7 +62,8 @@ for (const f of exFiles) {
       maps++;
       if (title.startsWith('주제 한 장')) need(['한 줄:', '지식:', '원칙:', '줄기:', '아직 모르는 것:', '계보:', '다음에 배울 것:']);
       else errors.push(`${f}: "${title}"은 "주제 한 장"으로 시작해야 함`);
-      if (!b.includes('본인 말')) errors.push(`${f}: "${title}"의 한 줄에 "(본인 말)" 표시가 없음`);
+      if (!/AI 초안|본인 말/.test(b)) errors.push(`${f}: "${title}"의 한 줄에 "(AI 초안)"이나 "(본인 말)" 표시가 없음`);
+      if (b.includes('AI 초안') && !/판정: *(맞다|고침|버림)/.test(b)) errors.push(`${f}: "${title}"의 AI 초안 한 줄에 판정(맞다 · 고침 · 버림)이 없음`);
       continue;
     }
     if (kind(f) === 'routine') {
@@ -75,10 +76,13 @@ for (const f of exFiles) {
     }
     if (kind(f) === 'card') {
       cards++;
-      if (title.startsWith('카드')) need(['관찰:', '해석:', '행동:', '출처:', '연결:', '설명 시험:', '수준:']);
+      if (title.startsWith('카드')) need(['관찰:', '해석:', '행동:', '판정:', '내 말 한 줄:', '출처:', '연결:', '설명 시험:', '수준:']);
       else if (title.startsWith('되살려 보기')) need(['질문:', '답:', '막힌 곳:', '수준:', '다음:']);
       else errors.push(`${f}: "${title}"은 "카드"나 "되살려 보기"로 시작해야 함`);
-      if (/해석:|행동:|답:/.test(b) && !b.includes('본인 말')) errors.push(`${f}: "${title}"의 해석 · 행동 · 답에 "(본인 말)" 표시가 없음`);
+      // 섞기: 해석 · 행동은 AI 초안 + 판정(맞다 · 고침 · 버림), 되살려 보기의 답은 본인 말
+      if (/해석:|행동:/.test(b) && !b.includes('AI 초안')) errors.push(`${f}: "${title}"의 해석 · 행동에 "(AI 초안)" 표시가 없음`);
+      if (title.startsWith('카드') && !/판정:.*(맞다|고침|버림)/.test(b)) errors.push(`${f}: "${title}"의 판정이 맞다 · 고침 · 버림 중 하나가 아님`);
+      if (/답:/.test(b) && !b.includes('본인 말')) errors.push(`${f}: "${title}"의 답에 "(본인 말)" 표시가 없음`);
       continue;
     }
     if (title.startsWith('체크인')) {

@@ -1,5 +1,5 @@
 ---
-name: card-01 정리 시간 — 지식메모에서 빈 카드로
+name: card-01 정리 시간 — 지식메모에서 카드 초안으로
 tags: [card]
 runs: 1
 max_turns: 8
