@@ -24,6 +24,21 @@ for (const dir of skillDirs) {
   }
 }
 
+// 1-1. 완료의 정의 — 스킬마다 맨 끝 절이 있고, 검사(번호 줄)가 5 ~ 10개, 첫 줄에 "못 봄" 규칙, 줄마다 "확인:" 방법
+for (const dir of skillDirs) {
+  const p = join('skills', dir, 'SKILL.md');
+  if (!existsSync(p)) continue;
+  const text = readFileSync(p, 'utf8');
+  const i = text.indexOf('\n## 완료의 정의');
+  if (i < 0) { errors.push(`${p}: "## 완료의 정의" 절이 없음`); continue; }
+  const sec = text.slice(i + 1);
+  if (/\n## /.test(sec.slice(sec.indexOf('\n') + 1))) errors.push(`${p}: 완료의 정의가 맨 끝 절이 아님`);
+  if (!sec.includes('확인하지 못한 검사는 통과로 치지 않고 「못 봄」')) errors.push(`${p}: 완료의 정의에 "못 봄" 규칙 줄이 없음`);
+  const items = sec.split('\n').filter(l => /^\d+\. /.test(l));
+  if (items.length < 5 || items.length > 10) errors.push(`${p}: 완료의 정의 검사가 ${items.length}개 (5 ~ 10개여야 함)`);
+  for (const l of items) if (!l.includes('확인:')) errors.push(`${p}: 검사에 "확인:" 방법이 없음: ${l.slice(0, 30)}…`);
+}
+
 // 2. 예시 — check-in-*.md 는 체크인 꼴, 나머지는 요구 카드 꼴
 const exDir = 'examples';
 const exFiles = existsSync(exDir) ? readdirSync(exDir).filter(f => f.endsWith('.md') && f !== 'README.md') : [];
